@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111827;
+  --paper: #f6f8fc;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --muted: #657083;
+  --line: #dfe3e8;
+  --blue: #3157d5;
+  --orange: #ff6b35;
+  color-scheme: light;
+}
+
+html.dark {
+  --ink: #eef4ff;
+  --paper: #07111f;
+  --surface: #0f1b2d;
+  --surface-soft: #142238;
+  --muted: #9eabc0;
+  --line: #293a52;
+  --blue: #7aa2ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+button, a, input, select, textarea { transition: 180ms ease; }
+::selection { background: #bfdbfe; color: #111827; }
+
+.theme-icon-sun { display: none; }
+html.dark .theme-icon-moon { display: none; }
+html.dark .theme-icon-sun { display: block; }
+
+/* Dark theme: surfaces */
+html.dark header {
+  background-color: rgb(7 17 31 / 0.95) !important;
+  border-color: rgb(71 85 105 / 0.45) !important;
+  box-shadow: 0 5px 24px rgb(0 0 0 / 0.2) !important;
+}
+html.dark .bg-white { background-color: #0f1b2d !important; }
+html.dark [class~="bg-white/95"],
+html.dark [class~="bg-white/92"],
+html.dark [class~="bg-white/90"],
+html.dark [class~="bg-white/70"] { background-color: rgb(15 27 45 / 0.94) !important; }
+html.dark .bg-slate-50,
+html.dark [class~="bg-slate-50/70"] { background-color: #142238 !important; }
+html.dark .bg-slate-100,
+html.dark .bg-slate-200 { background-color: #1c2b42 !important; }
+html.dark .bg-blue-50 { background-color: #132744 !important; }
+html.dark .bg-blue-100 { background-color: #173257 !important; }
+html.dark .bg-emerald-50 { background-color: #0d2d27 !important; }
+html.dark .bg-amber-50,
+html.dark .bg-amber-100 { background-color: #332914 !important; }
+html.dark .bg-red-50,
+html.dark .bg-rose-50 { background-color: #371b25 !important; }
+html.dark [class~="bg-[#f6f8fc]"],
+html.dark [class~="bg-[#f3f6fb]"],
+html.dark [class~="bg-[#eef3f9]"],
+html.dark [class~="bg-[#eef3ff]"],
+html.dark [class~="bg-[#edf2ff]"],
+html.dark [class~="bg-[#e7efff]"],
+html.dark [class~="bg-[#e7ebe8]"] { background-color: #0b1728 !important; }
+
+/* Dark theme: text */
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark [class~="text-[#111827]"],
+html.dark [class~="text-[#122044]"],
+html.dark [class~="text-[#35433d]"] { color: #f4f7fd !important; }
+html.dark .text-slate-700,
+html.dark .text-slate-600,
+html.dark [class~="text-[#57625e]"],
+html.dark [class~="text-[#65706c]"],
+html.dark [class~="text-[#6a756f]"] { color: #c7d1e1 !important; }
+html.dark .text-slate-500,
+html.dark .text-slate-400,
+html.dark [class~="text-[#78817e]"],
+html.dark [class~="text-[#89918e]"] { color: #9eabc0 !important; }
+html.dark .text-blue-700,
+html.dark .text-blue-600,
+html.dark .text-blue-800,
+html.dark [class~="text-[#3157c8]"],
+html.dark [class~="text-[#3d63d6]"] { color: #8db2ff !important; }
+html.dark .text-emerald-700 { color: #6ee7b7 !important; }
+html.dark .text-amber-700,
+html.dark .text-amber-800 { color: #f9cf67 !important; }
+html.dark .text-red-600,
+html.dark .text-red-700,
+html.dark .text-rose-600,
+html.dark .text-rose-700 { color: #fda4af !important; }
+
+/* Dark theme: borders, inputs, buttons */
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .border-blue-950\/10,
+html.dark [class~="border-blue-950/[0.08]"],
+html.dark [class~="border-blue-950/[0.06]"],
+html.dark [class~="border-slate-200/80"] { border-color: #293a52 !important; }
+html.dark .border-blue-200 { border-color: #315b91 !important; }
+html.dark .border-emerald-200 { border-color: #266452 !important; }
+html.dark .border-amber-200 { border-color: #725d24 !important; }
+html.dark .border-red-200,
+html.dark .border-rose-200 { border-color: #7d3545 !important; }
+html.dark input,
+html.dark select,
+html.dark textarea {
+  color: #eef4ff;
+  caret-color: #8db2ff;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder { color: #7f8da3; }
+html.dark select option { background: #0f1b2d; color: #eef4ff; }
+html.dark .theme-toggle {
+  background-color: #142238 !important;
+  border-color: #344762 !important;
+  color: #f9cf67 !important;
+}
+html.dark .theme-toggle:hover { background-color: #1c2f4d !important; }
+
+/* Preserve media and branded elements */
+html.dark img,
+html.dark video { color-scheme: normal; }
+
+/* =========================================================
+   Startup typography system
+   Body: Inter — clean and highly readable
+   Display: Manrope — modern without looking overly playful
+   ========================================================= */
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.008em;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+  text-wrap: balance;
+  font-feature-settings: "ss01", "cv01", "cv02", "cv03", "cv04";
+}
+
+h1 { font-weight: 700; }
+h2 { font-weight: 680; }
+h3,
+h4,
+h5,
+h6 { font-weight: 650; }
+
+button,
+[role="button"],
+input,
+select,
+textarea {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The old UI uses font-black widely. Tone it down globally so headings,
+   cards and buttons feel like a real SaaS/startup product. */
+.font-black,
+.font-extrabold {
+  font-weight: 700 !important;
+}
+
+.font-bold {
+  font-weight: 650 !important;
+}
+
+.font-semibold {
+  font-weight: 600 !important;
+}
+
+/* Improve paragraph rhythm and long-form readability. */
+p {
+  text-wrap: pretty;
+}
+
+label,
+input,
+select,
+textarea {
+  letter-spacing: -0.006em;
+}
+
+/* Responsive safety helpers */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+.mobile-nav-details > summary::-webkit-details-marker,
+.portal-mobile-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-nav-details[open] > summary,
+.portal-mobile-details[open] > summary {
+  border-color: rgb(147 197 253);
+}
+
+.portal-mobile-details[open] .portal-details-chevron {
+  transform: rotate(180deg);
+}
+
+.portal-details-chevron {
+  transition: transform 180ms ease;
+}
+
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  a,
+  button,
+  label,
+  span {
+    overflow-wrap: anywhere;
+  }
+}
